@@ -1,20 +1,20 @@
 """Запуск двоичной программы и вывод диапазона памяти в XML."""
 
 import argparse
-import xml.etree.ElementTree as ET
 from pathlib import Path
+from xml.etree.ElementTree import Element, ElementTree, SubElement, indent
 
 from .machine import Machine
 
 
 def write_dump(path, memory, start, end):
     """Сохранить значения всех ячеек заданного включительного диапазона."""
-    root = ET.Element("memory", start=str(start), end=str(end))
+    root = Element("memory", start=str(start), end=str(end))
     for address in range(start, end + 1):
-        cell = ET.SubElement(root, "cell", address=str(address))
+        cell = SubElement(root, "cell", address=str(address))
         cell.text = str(memory.get(address, 0))
-    ET.indent(root)
-    ET.ElementTree(root).write(path, encoding="utf-8", xml_declaration=True)
+    indent(root)
+    ElementTree(root).write(path, encoding="utf-8", xml_declaration=True)
 
 
 def main():
