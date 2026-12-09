@@ -45,7 +45,7 @@ class AssemblyTests(unittest.TestCase):
         with TemporaryDirectory() as tmp:
             result = subprocess.run(
                 [sys.executable, "-m", "src.assembler",
-                 str(EXAMPLE), str(Path(tmp) / "out.bin"), "--test"],
+                 str(EXAMPLE), str(Path(tmp) / "out.bin"), "--ir"],
                 capture_output=True, text=True, check=True,
             )
         self.assertEqual(result.stdout.splitlines()[:len(FIELDS)], FIELDS)
