@@ -1,0 +1,24 @@
+; Исходный массив [7, 300, 42] в ячейках 100–102.
+PUSH 100
+PUSH 7
+WRITE
+PUSH 101
+PUSH 300
+WRITE
+PUSH 102
+PUSH 42
+WRITE
+
+; Приёмник 110–112. READ снимает базу 100 и прибавляет смещение.
+PUSH 110
+PUSH 100
+READ 0
+WRITE
+PUSH 111
+PUSH 100
+READ 1
+WRITE
+PUSH 112
+PUSH 100
+READ 2
+WRITE
